@@ -78,22 +78,31 @@ function displayProducts(products) {
     container.appendChild(card);
   });
 
-
+}
 
 // ── Tasks 3–5 – loadProducts ────────────────────────────────────────────────────
 
 async function loadProducts() {
-  // TODO Task 3: call fetchProducts() and pass the result to displayProducts()
-  //
-  // TODO Task 4: wrap everything in a try/catch block.
-  //              In the catch block, call showError() with a friendly message —
-  //              do not show the raw error object to the product.
-  //
-  // TODO Task 5: call showLoading() before the try block.
-  //              Add a finally block that calls hideLoading().
+// Task 5: show the loading indicator before the try block
+  showLoading();
+  // Task 4: try/catch for error handling
+  try {
+    hideError();
+
+    // Task 3: call fetchProducts and then displayProducts
+    const products = await fetchProducts();
+    displayProducts(products);
+  } catch (error) {
+    console.error(error);
+    showError('Unable to load products. Please check your connection and try again.');
+  } finally {
+    // Task 5: always hide the loading indicator, success or failure
+    hideLoading();
+  }
 }
 
 
 // ── Initialisation ───────────────────────────────────────────────────────────
 
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
+loadProducts();

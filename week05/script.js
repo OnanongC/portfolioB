@@ -54,7 +54,7 @@ function displayProducts(products) {
   //
   // Steps:
   //   1. Get the container element: document.getElementById('product-list')
-  const container = document.getElementById('Product-list');
+  const container = document.getElementById('product-list');
   //   2. Clear any existing content: container.innerHTML = ''
     container.innerHTML = '';
   //   3. Loop over the products array using forEach
@@ -64,14 +64,17 @@ function displayProducts(products) {
   const card = document.createElement('div');
   card.className = 'product-card';
   //   5. Add the product's category and title to the card
-  const category = document.createElement('h3');
+  const title = document.createElement('h3');
   title.textContent = product.title;
 
-  const title = document.createElement('p');
-  category.textContent = `Price: ${product.price}`;
+  const category = document.createElement('p');
+  category.textContent = `Category: ${product.category}`;
 
-  card.appendChild(category);
+  const price = document.createElement('p');
+  price.textContent = `Price: $${product.price}`;
+
   card.appendChild(title);
+  card.appendChild(category);
   card.appendChild(price);
 
   //   6. Append each card to the container

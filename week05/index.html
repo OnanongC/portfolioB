@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Product Directory</h1>
+    <p>Live product data from the DummyJSON API</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <button id="refresh-btn" type="button">Refresh</button>
+    </div>
+
+    <div id="loading" class="loading">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading products...</span>
+    </div>
+
+    <div id="error" class="error" role="alert">
+      <p id="error-message"></p>
+    </div>
+
+    <section id="product-list" class="product-list" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <p>INFS2012 Portfolio Part B &middot; Week 5</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

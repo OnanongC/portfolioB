@@ -106,3 +106,4 @@ async function loadProducts() {
 
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
 loadProducts();
+// Task 6

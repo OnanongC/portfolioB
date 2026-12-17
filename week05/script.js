@@ -64,18 +64,18 @@ function displayProducts(products) {
   const card = document.createElement('div');
   card.className = 'product-card';
   //   5. Add the product's category and title to the card
-  const title = document.createElement('h3');
+  const title = document.createElement('h2');
   title.textContent = product.title;
 
   const category = document.createElement('p');
   category.textContent = `Category: ${product.category}`;
 
   const price = document.createElement('p');
-  price.textContent = `Price: $${product.price}`;
+  category.className = 'product-category';
+  category.textContent = product.category;
 
   card.appendChild(title);
   card.appendChild(category);
-  card.appendChild(price);
 
   //   6. Append each card to the container
     container.appendChild(card);
@@ -110,3 +110,97 @@ async function loadProducts() {
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
 loadProducts();
 // Task 6
+//── Task 6 Extension – Dog Picture API ──────────────────────────────────────────
+//
+// Endpoint: https://dog.ceo/api/breeds/image/random
+// Response shape:
+//   {
+//     "message": "https://images.dog.ceo/breeds/hound-afghan/n02088094_1003.jpg",
+//     "status": "success"
+//   }
+// The image URL is in the "message" field.
+
+// Step 3 – fetch a random dog and return the parsed JSON
+async function fetchDog() {
+  const response = await fetch('https://dog.ceo/api/breeds/image/random');
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  if (data.status !== 'success') {
+    throw new Error('Dog API returned an unsuccessful status');
+  }
+
+  return data;
+}
+
+// Step 5 – pull the breed out of the image URL
+// e.g. ".../breeds/hound-afghan/n02088094_1003.jpg" → "Afghan Hound"
+function getBreedFromUrl(url) {
+  const breedSegment = url.split('/breeds/')[1].split('/')[0]; // "hound-afghan"
+
+  // The API writes sub-breeds as "breed-subbreed", so reverse them to read naturally
+  return breedSegment
+    .split('-')
+    .reverse()
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+// Step 4 – show the dog image with its breed as a caption above it
+function displayDog(data) {
+  const container = document.getElementById('dog-container');
+
+  // Replace the previous dog rather than adding another one below it
+  container.innerHTML = '';
+
+  const imageUrl = data.message;
+  const breed = getBreedFromUrl(imageUrl);
+
+  const caption = document.createElement('h3');
+  caption.textContent = breed;
+
+  const img = document.createElement('img');
+  img.src = imageUrl;
+  img.alt = `A ${breed} dog`;
+  img.className = 'dog-image';
+
+  container.appendChild(caption);
+  container.appendChild(img);
+}
+
+// Step 7 – loading state that targets only the dog section
+function showDogLoading() {
+  document.getElementById('dog-loading').style.display = 'block';
+}
+
+function hideDogLoading() {
+  document.getElementById('dog-loading').style.display = 'none';
+}
+
+// Step 6 – fetch, display, and handle errors in the DOM (no alert)
+async function loadDog() {
+  const errorEl = document.getElementById('dog-error');
+  errorEl.textContent = '';
+  errorEl.style.display = 'none';
+
+  showDogLoading();
+
+  try {
+    const data = await fetchDog();
+    displayDog(data);
+  } catch (error) {
+    console.error(error);
+    document.getElementById('dog-container').innerHTML = '';
+    errorEl.textContent = 'Sorry, we couldn\'t fetch a dog right now. Please try again.';
+    errorEl.style.display = 'block';
+  } finally {
+    hideDogLoading();
+  }
+}
+
+// Step 8 – click listener on the button
+document.getElementById('dog-btn').addEventListener('click', loadDog);

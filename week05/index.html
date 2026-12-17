@@ -9,7 +9,6 @@
 <body>
   <header>
     <h1>Product Directory</h1>
-    <p>Live product data from the DummyJSON API</p>
   </header>
 
   <main>
@@ -27,12 +26,14 @@
     </div>
 
     <section id="product-list" class="product-list" aria-live="polite"></section>
+     <section class="dog-section">
+      <button id="dog-btn" type="button">Fetch a dog</button>
+      <p id="dog-loading" style="display: none;">Fetching a dog...</p>
+      <p id="dog-error" class="dog-error" role="alert" style="display: none;"></p>
+      <div id="dog-container" aria-live="polite"></div>
+    </section>
   </main>
-
-  <footer>
-    <p>INFS2012 Portfolio Part B &middot; Week 5</p>
-  </footer>
-
+  
   <script src="script.js"></script>
 </body>
 </html>

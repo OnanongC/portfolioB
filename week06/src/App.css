@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #f0f2f5;
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+.app { min-height: 100vh; }
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+.site-header {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+nav ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+nav a {
+  color: rgba(255,255,255,.8);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+nav a:hover { color: #fff; }
+
+/* ── product list grid ─────────────────────────────────────────────────────────── */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  padding: 2rem;
+}
+
+/* ── product card ──────────────────────────────────────────────────────────────── */
+.product-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  border-left: 4px solid #e5e7eb;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.product-card.beauty   { border-left-color: #10b981; }
+.product-card.fragrances { border-left-color: #d1d5db; opacity: 0.75; }
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.10);
+}
+
+.product-card h3     { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+.product-stock       { font-size: 0.875rem; color: #6b7280; margin-bottom: 0.5rem; display: block; }
+.product-availabilityStatus        { font-size: 0.8rem; color: #9ca3af; display: block; margin-bottom: 0.75rem; }
+
+/* ── Badges ─────────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-right: 0.4rem;
+}
+
+.badge.beauty   { background: #d1fae5; color: #065f46; }
+.badge.fragrances { background: #f3f4f6; color: #6b7280; }
+.badge.lowstock    { background: #dbeafe; color: #1e40af; }
+
+@media (max-width: 600px) {
+  .product-list   { grid-template-columns: 1fr; padding: 1rem; }
+  .site-header { padding: 1rem; }
+}

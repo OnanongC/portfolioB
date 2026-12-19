@@ -125,7 +125,7 @@ button:active { background: #711522; }
   margin-top: 0.2rem;
 }
 
-// ── Task 6 Extension – Dog Picture API ──────────────────────────────────────────
+/* ── Task 6 Extension – Dog Picture API ────────────────────────────────────────── */
 .dog-section {
   display: flex;
   flex-direction: column;

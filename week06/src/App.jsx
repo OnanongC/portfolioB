@@ -1,8 +1,11 @@
 import Header from './components/Header.jsx'
 import './App.css'; // Import the stylesheet
 // TODO Task 1: import ProductCard here
+import ProductCard from './components/ProductCard.jsx';
 // TODO Task 3: import ProductList here
+import ProductList from './components/ProductList.jsx';
 // TODO Task 4: import ProductStats here
+import ProductStats from './components/ProductStats.jsx';
 
 // Sample data taken from product API https://dummyjson.com/products— used in Tasks 1–5
 const PRODUCTS = [
@@ -16,10 +19,25 @@ const PRODUCTS = [
 
 function App() {
   // TODO Task 5: derive beautyProducts here using .filter()
+  const beautyProducts = PRODUCTS.filter(product => product.category === 'beauty');
+
+  const sortedProducts = PRODUCTS.slice().sort((a, b) => a.title.localeCompare(b.title));
 
   return (
     <div className="app">
-      {/*
+        <Header title="Product Directory" />
+
+        <ProductList products={PRODUCTS} />
+        <ProductStats products={PRODUCTS} />
+        
+        <h2>Beauty Products</h2>
+        <ProductList products={beautyProducts} />
+        <h2>Product Names A-Z</h2>
+        <ProductList products={sortedProducts} />
+      </div>
+  );
+}
+      /*
         Warm-up: Header is already imported above.
         Once you complete Header.jsx, render it here:
           <Header title="Product Directory" />
@@ -32,9 +50,6 @@ function App() {
 
         Task 5: add an <h2>Beauty Products</h2> heading and
                     <ProductList products={beautyProducts} /> below the main list.
-      */}
-    </div>
-  );
-}
+      */
 
 export default App;
